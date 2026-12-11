@@ -1,3 +1,4 @@
+
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -14,22 +15,20 @@ spec:
     spec:
       containers:
         - name: bloggingapp
-          image: nginx # Updated image to private DockerHub image
+          image: 590161299170.dkr.ecr.us-east-2.amazonaws.com/blogging:10
           imagePullPolicy: Always
           ports:
             - containerPort: 8080
-      imagePullSecrets:
-        - name: regcred # Reference to the Docker registry secret
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: bloggingapp-ssvc
+  name: bloggingapp-svc
 spec:
   selector:
     app: bloggingapp
   ports:
-    - protocol: "TCP"
+    - protocol: TCP
       port: 80
-      targetPort: 8080 
+      targetPort: 8080
   type: LoadBalancer
